@@ -1,0 +1,50 @@
+{
+    "target_url": "https://www.youtube.com/watch?v=Kbtb7Ptd4o0",
+    "scan_time": "2026-05-02 19:52:01",
+    "risk_score": {
+        "score": 67,
+        "label": "Low Risk",
+        "summary": "Overall security score is 67/100. Low Risk."
+    },
+    "sql_injection": {
+        "status": "Safe",
+        "tested_params": [
+            "v"
+        ],
+        "findings": [],
+        "recommendations": "Use prepared statements, ORM parameterization, input validation, and proper error handling."
+    },
+    "xss_reflection": {
+        "status": "Possible Risk",
+        "tested_params": [
+            "v"
+        ],
+        "reflections_found": [
+            "Reflected input indicator found in parameter: v. Reason: The exact test string appeared unescaped in the response."
+        ],
+        "recommendations": "Escape user input before rendering HTML, use Content Security Policy, sanitize input, and encode output properly."
+    },
+    "security_headers": {
+        "present_headers": [
+            "content-security-policy",
+            "x-frame-options",
+            "x-content-type-options",
+            "strict-transport-security",
+            "permissions-policy"
+        ],
+        "missing_headers": [
+            {
+                "header": "referrer-policy",
+                "risk": "Controls referrer information sent to other sites."
+            }
+        ],
+        "recommendations": [
+            "Add referrer-policy header. Controls referrer information sent to other sites."
+        ]
+    },
+    "forms_analysis": {
+        "forms_found": 0,
+        "form_details": [],
+        "security_notes": []
+    }
+}

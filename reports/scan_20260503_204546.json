@@ -1,0 +1,67 @@
+{
+    "target_url": "http://example.com/?id=1",
+    "scan_time": "2026-05-03 20:45:46",
+    "risk_score": {
+        "score": 72,
+        "label": "Low Risk",
+        "summary": "Overall security score is 72/100. Low Risk."
+    },
+    "sql_injection": {
+        "status": "Safe",
+        "tested_params": [
+            "id"
+        ],
+        "findings": [],
+        "recommendations": "Use prepared statements, ORM parameterization, input validation, and proper error handling."
+    },
+    "xss_reflection": {
+        "status": "Safe",
+        "tested_params": [
+            "id"
+        ],
+        "reflections_found": [],
+        "recommendations": "Escape user input before rendering HTML, use Content Security Policy, sanitize input, and encode output properly."
+    },
+    "security_headers": {
+        "present_headers": [],
+        "missing_headers": [
+            {
+                "header": "content-security-policy",
+                "risk": "Helps reduce XSS impact."
+            },
+            {
+                "header": "x-frame-options",
+                "risk": "Protects against Clickjacking."
+            },
+            {
+                "header": "x-content-type-options",
+                "risk": "Prevents MIME-sniffing."
+            },
+            {
+                "header": "strict-transport-security",
+                "risk": "Enforces HTTPS connections."
+            },
+            {
+                "header": "referrer-policy",
+                "risk": "Controls referrer information sent to other sites."
+            },
+            {
+                "header": "permissions-policy",
+                "risk": "Controls browser features available to the site."
+            }
+        ],
+        "recommendations": [
+            "Add content-security-policy header. Helps reduce XSS impact.",
+            "Add x-frame-options header. Protects against Clickjacking.",
+            "Add x-content-type-options header. Prevents MIME-sniffing.",
+            "Add strict-transport-security header. Enforces HTTPS connections.",
+            "Add referrer-policy header. Controls referrer information sent to other sites.",
+            "Add permissions-policy header. Controls browser features available to the site."
+        ]
+    },
+    "forms_analysis": {
+        "forms_found": 0,
+        "form_details": [],
+        "security_notes": []
+    }
+}

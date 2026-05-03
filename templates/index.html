@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VulnScan Mini - A professional web vulnerability scanner for educational cybersecurity testing. Detect SQL Injection, XSS, and security misconfigurations.">
+    <title>VulnScan Mini — Web Security Scanner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <span>VulnScan <strong>Mini</strong></span>
+            </div>
+            <div class="nav-badge">Educational Tool</div>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-eyebrow">
+                <span class="dot-live"></span>
+                Cybersecurity Analysis Platform
+            </div>
+            <h1 class="hero-title">Scan. Detect. <span class="gradient-text">Secure.</span></h1>
+            <p class="hero-subtitle">A non-destructive web vulnerability scanner for educational testing. Identify SQL Injection indicators, XSS reflections, missing security headers, and insecure form configurations.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-num">5+</span>
+                    <span class="stat-label">Check Types</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-num">100</span>
+                    <span class="stat-label">Point Scoring</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-num">JSON</span>
+                    <span class="stat-label">Report Export</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container main-content">
+
+        <!-- ===== SCANNER FORM ===== -->
+        <section id="scanner-section" class="panel">
+            <div class="panel-header">
+                <div class="panel-header-left">
+                    <div class="panel-icon green">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    </div>
+                    <h2>New Scan</h2>
+                </div>
+                <div class="panel-status idle" id="panel-status">Idle</div>
+            </div>
+
+            <form id="scan-form" novalidate>
+                <div class="form-group">
+                    <label for="target-url">Target URL</label>
+                    <div class="input-wrapper">
+                        <span class="input-prefix">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                        </span>
+                        <input type="url" id="target-url" placeholder="https://example.com/page?id=1" autocomplete="off" spellcheck="false" required>
+                    </div>
+                    <p class="field-hint">Enter a full URL including any query parameters you want to test (e.g. <code>?id=1</code>)</p>
+                </div>
+
+                <div class="ethical-box">
+                    <div class="ethical-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div class="ethical-text">
+                        <strong>Ethical Use Required</strong>
+                        <p>This tool is strictly for educational and authorized security testing. Only scan websites you own or have explicit permission to test.</p>
+                    </div>
+                </div>
+
+                <label class="checkbox-row" for="permission-check">
+                    <input type="checkbox" id="permission-check">
+                    <span class="custom-check">
+                        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg>
+                    </span>
+                    <span>I confirm I have permission to scan this target and understand this tool is for educational use only.</span>
+                </label>
+
+                <button type="submit" id="scan-btn" class="scan-btn" disabled>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Start Security Scan
+                </button>
+            </form>
+        </section>
+
+        <!-- ===== LOADING STATE ===== -->
+        <section id="loading-state" class="panel hidden loading-panel">
+            <div class="loading-inner">
+                <div class="radar-ring">
+                    <div class="radar-sweep"></div>
+                    <div class="radar-center">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                </div>
+                <h3 id="loading-title">Scanning Target</h3>
+                <p id="loading-text" class="loading-step">Initializing scan engine...</p>
+                <div class="loading-steps-bar">
+                    <div class="step-track">
+                        <div class="step-fill" id="step-fill"></div>
+                    </div>
+                    <div class="step-labels">
+                        <span>Validate</span>
+                        <span>Fetch</span>
+                        <span>Parameters</span>
+                        <span>Headers</span>
+                        <span>Forms</span>
+                        <span>Report</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== RESULTS ===== -->
+        <section id="results-section" class="hidden">
+            
+            <!-- Results Header -->
+            <div class="results-header">
+                <div class="results-header-left">
+                    <h2>Scan Results</h2>
+                    <p id="results-target-url" class="results-meta"></p>
+                </div>
+                <div class="results-actions">
+                    <button id="new-scan-btn" class="btn-ghost">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.67"/></svg>
+                        New Scan
+                    </button>
+                    <a href="/download/json" class="btn-outline" id="download-btn" target="_blank">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download Report
+                    </a>
+                </div>
+            </div>
+
+            <!-- Risk Score Banner -->
+            <div class="score-banner" id="score-banner">
+                <div class="score-left">
+                    <div class="score-ring-wrap">
+                        <svg class="score-ring" viewBox="0 0 120 120">
+                            <circle class="ring-bg" cx="60" cy="60" r="50" />
+                            <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="50" />
+                        </svg>
+                        <div class="score-ring-label">
+                            <span id="score-num">—</span>
+                            <span class="score-of">/100</span>
+                        </div>
+                    </div>
+                    <div class="score-info">
+                        <div class="score-risk-label" id="score-risk-label">—</div>
+                        <p id="score-summary-text">Calculating score...</p>
+                    </div>
+                </div>
+                <div class="score-breakdown" id="score-breakdown">
+                    <!-- injected -->
+                </div>
+            </div>
+
+            <!-- Results Grid -->
+            <div class="results-grid">
+
+                <!-- SQLi Card -->
+                <div class="result-card" id="sqli-card">
+                    <div class="card-header">
+                        <div class="card-icon-wrap orange">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                        </div>
+                        <h3>SQL Injection</h3>
+                        <div class="card-status-badge" id="sqli-badge">—</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-row">
+                            <span class="info-label">Parameters Tested</span>
+                            <span class="info-value mono" id="sqli-params">—</span>
+                        </div>
+                        <div class="findings-section">
+                            <p class="findings-label">Findings</p>
+                            <ul class="findings-list" id="sqli-findings"></ul>
+                        </div>
+                        <div class="rec-box" id="sqli-rec-box">
+                            <p class="rec-label">Recommendation</p>
+                            <p id="sqli-rec-text"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- XSS Card -->
+                <div class="result-card" id="xss-card">
+                    <div class="card-header">
+                        <div class="card-icon-wrap purple">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <h3>XSS Reflection</h3>
+                        <div class="card-status-badge" id="xss-badge">—</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-row">
+                            <span class="info-label">Parameters Tested</span>
+                            <span class="info-value mono" id="xss-params">—</span>
+                        </div>
+                        <div class="findings-section">
+                            <p class="findings-label">Findings</p>
+                            <ul class="findings-list" id="xss-findings"></ul>
+                        </div>
+                        <div class="rec-box" id="xss-rec-box">
+                            <p class="rec-label">Recommendation</p>
+                            <p id="xss-rec-text"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Headers Card -->
+                <div class="result-card full-span" id="headers-card">
+                    <div class="card-header">
+                        <div class="card-icon-wrap blue">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </div>
+                        <h3>Security Headers</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="headers-grid" id="headers-grid">
+                            <!-- injected -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Forms Analysis Card -->
+                <div class="result-card full-span" id="forms-card">
+                    <div class="card-header">
+                        <div class="card-icon-wrap teal">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        </div>
+                        <h3>Forms Analysis</h3>
+                        <div class="card-status-badge neutral" id="forms-count-badge">0 forms</div>
+                    </div>
+                    <div class="card-body">
+                        <div id="forms-grid" class="forms-grid">
+                            <!-- injected -->
+                        </div>
+                        <div id="forms-notes-section" class="forms-notes hidden">
+                            <p class="findings-label danger-label">Security Notes</p>
+                            <ul class="findings-list danger" id="forms-notes-list"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Recommendations Card -->
+                <div class="result-card full-span recs-card">
+                    <div class="card-header">
+                        <div class="card-icon-wrap green">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <h3>Security Recommendations</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="recs-grid">
+                            <div class="rec-item">
+                                <div class="rec-item-num">01</div>
+                                <div>
+                                    <strong>Use Prepared Statements</strong>
+                                    <p>Prevent SQL injection by using parameterized queries or an ORM. Never concatenate user input into SQL strings.</p>
+                                </div>
+                            </div>
+                            <div class="rec-item">
+                                <div class="rec-item-num">02</div>
+                                <div>
+                                    <strong>Encode & Sanitize Output</strong>
+                                    <p>Escape HTML entities before rendering user data in the browser to prevent Reflected and Stored XSS attacks.</p>
+                                </div>
+                            </div>
+                            <div class="rec-item">
+                                <div class="rec-item-num">03</div>
+                                <div>
+                                    <strong>Implement Security Headers</strong>
+                                    <p>Add CSP, HSTS, X-Frame-Options, and X-Content-Type-Options headers to your web server configuration.</p>
+                                </div>
+                            </div>
+                            <div class="rec-item">
+                                <div class="rec-item-num">04</div>
+                                <div>
+                                    <strong>Enforce HTTPS</strong>
+                                    <p>All pages and form endpoints must use HTTPS. Use HSTS to prevent protocol downgrade attacks.</p>
+                                </div>
+                            </div>
+                            <div class="rec-item">
+                                <div class="rec-item-num">05</div>
+                                <div>
+                                    <strong>Suppress Error Messages</strong>
+                                    <p>Never expose database errors or stack traces to users. Log internally and show generic error pages.</p>
+                                </div>
+                            </div>
+                            <div class="rec-item">
+                                <div class="rec-item-num">06</div>
+                                <div>
+                                    <strong>Validate All Input</strong>
+                                    <p>Apply strict server-side validation on all form fields. Never rely solely on client-side validation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon small">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <span>VulnScan Mini</span>
+                </div>
+                <p>Built for educational cybersecurity learning.</p>
+            </div>
+            <p class="footer-disclaimer">⚠️ Authorized testing only. Do not scan targets without explicit permission.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
